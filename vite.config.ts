@@ -83,6 +83,8 @@ export default defineConfig(({ mode }) => {
   ]) {
     if (!process.env[key] && env[key]) process.env[key] = env[key];
   }
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY_STRIPE_SECRET_KEY ?? env.STRIPE_SECRET_KEY_STRIPE_SECRET_KEY;
+  if (!process.env.STRIPE_SECRET_KEY && stripeSecretKey) process.env.STRIPE_SECRET_KEY = stripeSecretKey;
 
   return {
     server: {
