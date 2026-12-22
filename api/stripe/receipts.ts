@@ -1,6 +1,5 @@
 import type { ApiRequest, ApiResponse } from "../../src/server/stripe-billing.js";
-import { getAdminClient, getUserId, sendError } from "../../src/server/stripe-billing.js";
-import Stripe from "stripe";
+import { getAdminClient, getUserId, getStripe, sendError } from "../../src/server/stripe-billing.js";
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== "GET") return sendError(res, 405, "Method not allowed");
@@ -16,9 +15,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       .order("created_at", { ascending: false });
     if (error) throw error;
 
-    let stripe: Stripe | null = null;
+    let stripe: ReturnType<typeof getStripe> | null = null;
     try {
-      stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", { apiVersion: "2024-12-18.acacia" });
+      stripe = getStripe();
     } catch {
       stripe = null;
     }
