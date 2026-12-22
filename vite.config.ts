@@ -92,6 +92,7 @@ export default defineConfig(({ mode }) => {
         "sb-2082vfrd3p3r.vercel.run",
         "sb-2gk1meeo4jgr.vercel.run",
         "sb-4by8rqidz79w.vercel.run",
+        "sb-5r1drwt8vgbu.vercel.run",
       ],
     },
     plugins: [react(), stripeApiPlugin(), mode === "development" && componentTagger()].filter(Boolean),
